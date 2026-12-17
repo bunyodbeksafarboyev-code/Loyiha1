@@ -1,18 +1,25 @@
-matn = "Javlon bek o'g'li"
+matn = input("Matn kiriting: ")
 
-# 1. Matnni ekranga chiqarish
-print("Asl matn:", matn)
+unlilar = "aeiouo'A E I O U O'"
+unlilar = "aeiouo'AEIOUO'"
+undoshlar = "bcdfghjklmnpqrstvwxyz'BCDFGHJKLMNPQRSTVWXYZ'"
 
-# 2. Belgilar sonini (uzunligini) aniqlash
-print("Uzunligi:", len(matn))
+unli_soni = 0
+undosh_soni = 0
+raqam_soni = 0
+bosh_joy_soni = 0
 
-# 3. Barcha harflarni katta yoki kichik qilish
-print("Katta harflarda:", matn.upper())
-print("Kichik harflarda:", matn.lower())
+for belgi in matn:
+    if belgi in unlilar:
+        unli_soni += 1
+    elif belgi in undoshlar:
+        undosh_soni += 1
+    elif belgi.isdigit():
+        raqam_soni += 1
+    elif belgi == " ":
+        bosh_joy_soni += 1
 
-# 4. Matnni so'zlarga ajratish (ro'yxat ko'rinishida)
-sozlar = matn.split()
-print("So'zlar ro'yxati:", sozlar)
-
-# 5. Matnni teskari o'girish
-print("Teskari ko'rinishi:", matn[::-1])
+print("Unli harflar soni:", unli_soni)
+print("Undosh harflar soni:", undosh_soni)
+print("Raqamlar soni:", raqam_soni)
+print("Bo'sh joylar soni:", bosh_joy_soni)
